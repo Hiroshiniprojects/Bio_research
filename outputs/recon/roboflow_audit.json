@@ -1,0 +1,53 @@
+{
+ "files_supplied": 6984,
+ "files_per_version": {
+  "v11": 2419,
+  "v12": 2339,
+  "v16": 594,
+  "v9": 1632
+ },
+ "source_embryos": 820,
+ "byte_unique_files": 5335,
+ "byte_unique_files_v9_v11_v12": 5015,
+ "variants_per_source_embryo": {
+  "count": 820.0,
+  "mean": 6.51,
+  "std": 0.99,
+  "min": 1.0,
+  "25%": 6.0,
+  "50%": 7.0,
+  "75%": 7.0,
+  "max": 7.0
+ },
+ "raw_label_files_unique": {
+  "D3-NG": 3580,
+  "D5-NG": 1045,
+  "D5-OK": 541,
+  "D3-OK": 169
+ },
+ "raw_label_source_embryos": {
+  "D3-NG": 521,
+  "D5-NG": 176,
+  "D5-OK": 97,
+  "D3-OK": 26
+ },
+ "mapped_class_files_unique": {
+  "Bad": 4625,
+  "Good": 541,
+  "Fair": 169
+ },
+ "mapped_class_source_embryos": {
+  "Bad": 697,
+  "Good": 97,
+  "Fair": 26
+ },
+ "source_embryos_with_conflicting_labels": 0,
+ "files_sharing_bytes_across_versions": 822,
+ "roboflow_own_split_leak": {
+  "v9": 0,
+  "v11": 0,
+  "v12": 0,
+  "v16": 0
+ },
+ "embryos_in_train_of_one_version_and_valid_of_another": 71
+}

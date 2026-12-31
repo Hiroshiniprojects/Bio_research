@@ -1,0 +1,15 @@
+{
+ "split_vs_source_cramers_v": NaN,
+ "label_vs_source_cramers_v": NaN,
+ "crosstab_label_source": {
+  "kromp": {
+   "0": 2343
+  }
+ },
+ "crosstab_split_source": {
+  "kromp": {
+   "test": 300,
+   "train": 2043
+  }
+ }
+}

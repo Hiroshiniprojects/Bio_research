@@ -1,0 +1,21 @@
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+fig,ax=plt.subplots(figsize=(11,5.2),dpi=200); ax.set_xlim(0,110); ax.set_ylim(0,52); ax.axis('off')
+def box(x,y,w,h,t,fc,fs=7.2,bold=False):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.3,rounding_size=1.2',fc=fc,ec='#333',lw=0.9)); ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=fs,fontweight='bold' if bold else 'normal',linespacing=1.25)
+def arr(x1,y1,x2,y2): ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle='-|>',mutation_scale=9,lw=1.0,color='#333'))
+box(1,22,10,9,'Input\nimage\n224×224','#f2f2f2')
+box(17,33,24,14,'ConvNeXt-Base\n(ImageNet-21K)\nstage 2: 256 ch, 28×28\nstage 3: 512 ch, 14×14\nstage 4: 1,024 ch, 7×7\n(last map repeated: 4th scale)','#d6e6f5')
+box(17,5,24,14,'Swin-Base\n(ImageNet-21K)\nstage 1: 128 ch, 56×56\nstage 2: 256 ch, 28×28\nstage 3: 512 ch, 14×14\nstage 4: 1,024 ch, 7×7','#fbe3cf')
+arr(11,28,17,40); arr(11,25,17,12)
+box(46,33,18,14,'1×1 projection to\n256 ch at four scales\n784 / 196 / 49 / 49\ntokens (CNN grid)','#e8f1e1')
+box(46,5,18,14,'1×1 projection to\n256 ch at four scales;\nSwin map resized to\nthe CNN grid','#e8f1e1')
+arr(41,40,46,40); arr(41,12,46,12)
+box(69,15,20,22,'CSAF fusion (per scale)\n8-head cross-attention\nCNN→Swin and Swin→CNN\n+ residual + LayerNorm\nconcatenate; channel and\nspatial attention;\nsoftmax scale weights;\nresize 28×28; 1×1 conv','#f6e0e8',fs=6.8)
+arr(64,40,69,31); arr(64,12,69,21)
+box(93,28,15,9,'Global average\npooling (256)','#eeeeee'); box(93,15,15,11,'MLP head\n256→256→128→3\nsoftmax','#eeeeee'); box(93,5,15,7,'Good / Fair / Bad','#d9d9d9',bold=True)
+arr(89,28,93,32); arr(100.5,28,100.5,26); arr(100.5,15,100.5,12)
+ax.text(17,50.2,'Grad-CAM target layer: final ConvNeXt stage (1,024 ch, 7×7)',fontsize=6.5,ha='left',va='center',color='#444')
+ax.text(17,2.2,'Swin Attention Aggregator input: final Swin stage (7×7 positions); class-agnostic',fontsize=6.5,ha='left',va='center',color='#444')
+fig.savefig('fig/fig1_csaf.png',bbox_inches='tight',facecolor='white')

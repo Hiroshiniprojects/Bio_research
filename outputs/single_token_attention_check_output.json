@@ -1,0 +1,7 @@
+{
+  "attn_weights_all_equal_1": true,
+  "output_independent_of_query_max_abs_diff": 0.0,
+  "output_equals_Wo(Wv e + bv)+bo_max_abs_diff": 0.0,
+  "absorbed_into_single_Linear_on_concat_max_abs_diff": 8.344650268554688e-07,
+  "torch_version": "2.16.0+cu132"
+}

@@ -1,0 +1,3 @@
+config,n_test,n_test_sharing_group_with_train,acc_all,acc_sharing,acc_not_sharing
+C,226,176,0.5442477876106194,0.5340909090909091,0.58
+E,226,176,0.5486725663716814,0.5284090909090909,0.62
